@@ -409,7 +409,7 @@ function show(d){LAST=d;let st=d.ok?'<b class="good">Done</b> · '+d.mode+' · '
  $('kpis').innerHTML=kp.map(a=>'<div class="k"><b>'+a[1]+'</b><span>'+a[0]+'</span></div>').join('');
  if(tot){$('bar').innerHTML=Object.entries(d.faces).map(([k,v])=>'<div title="'+k+'" style="width:'+v/tot*100+'%;background:'+colr(k)+'"></div>').join('');
   $('leg').innerHTML=Object.entries(d.faces).map(([k,v])=>'<span><i style="background:'+colr(k)+'"></i>'+(NAME[k]||k)+' '+v+'</span>').join('')}
- $('dls').innerHTML='<a class="dl" href="/download/'+d.file+'"><button>Download STEP</button></a>''}
+ $('dls').innerHTML='<a class="dl" href="/download/'+d.file+'"><button>Download STEP</button></a>'}
 async function loadHist(){const h=await (await fetch('/api/history')).json();$('hnone').style.display=h.length?'none':'';
  $('hist').innerHTML=h.map(x=>{const tot=Object.values(x.faces||{}).reduce((a,b)=>a+b,0);return '<tr><td>'+x.name+'</td><td><span class="tag">'+x.mode+'</span></td><td>'+fmt(x.tris)+'</td><td>'+fmt(tot)+'</td><td>'+x.seconds+' s</td><td>'+sz(x.size)+'</td><td><a class="dl" href="/download/'+x.file+'">STEP</a></td></tr>'}).join('')}
 function applyTheme(){let m='auto';try{m=localStorage.getItem('theme')||'auto'}catch(e){}
